@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Aditi ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Stage 1 Sky: Warm Sunset over Hills */
+    .sky-sunset {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #2b1055 0%, #753a88 35%, #ff758c 72%, #ffd194 100%);
+      z-index: 1;
+      transition: opacity 1.6s ease;
+    }
+
+    /* Stage 2 Sky: Starry Night for Fireworks */
+    .sky-night {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      opacity: 0;
+      z-index: 2;
+      transition: opacity 1.6s ease;
+    }
+
+    body.fireworks-mode .sky-night {
+      opacity: 1;
+    }
+
+    /* Subtle Stars in Night Mode */
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 80px 120px, #ffe6fa, transparent),
+        radial-gradient(1.5px 1.5px at 150px 70px, #ffffff, transparent),
+        radial-gradient(2px 2px at 240px 160px, #ffd1dc, transparent),
+        radial-gradient(1.5px 1.5px at 310px 40px, #ffffff, transparent),
+        radial-gradient(2px 2px at 400px 110px, #ffffff, transparent);
+      background-size: 450px 250px;
+      opacity: 0.85;
+    }
+
+    /* Floating Hearts Layer */
+    #hearts-container {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 24px;
+      opacity: 0;
+      filter: drop-shadow(0 4px 10px rgba(255, 45, 85, 0.45));
+      animation: flyUp var(--duration, 5s) ease-out forwards;
+    }
+
+    @keyframes flyUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.2) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        transform: translateY(-12vh) translateX(calc(var(--sway, 20px) * 0.3)) scale(1.25) rotate(-8deg);
+        opacity: 1;
+      }
+      22% {
+        transform: translateY(-22vh) translateX(calc(var(--sway, 20px) * 0.6)) scale(1) rotate(6deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(var(--sway, 20px)) scale(1.1) rotate(var(--rot, 15deg));
+        opacity: 0;
+      }
+    }
+
+    /* Fireworks Canvas */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* Layered Hills Background */
+    .hills-wrapper {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 42vh;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .hills-wrapper svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Center Message (Thank You) */
+    .thank-you-container {
+      position: fixed;
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.85);
+      z-index: 20;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 90%;
+    }
+
+    body.fireworks-mode .thank-you-container {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .thank-you-text {
+      font-size: clamp(2.6rem, 8vw, 5.2rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow:
+        0 0 15px rgba(255, 105, 180, 0.9),
+        0 0 35px rgba(255, 20, 147, 0.75),
+        0 4px 12px rgba(0, 0, 0, 0.6);
+      animation: pulseGlow 2.4s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      from {
+        text-shadow:
+          0 0 15px rgba(255, 105, 180, 0.85),
+          0 0 30px rgba(255, 20, 147, 0.65),
+          0 4px 12px rgba(0, 0, 0, 0.6);
+      }
+      to {
+        text-shadow:
+          0 0 22px rgba(255, 215, 0, 0.95),
+          0 0 48px rgba(255, 105, 180, 0.9),
+          0 4px 16px rgba(0, 0, 0, 0.7);
+      }
+    }
+
+    /* Bottom Tab / Button */
+    .bottom-tab {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      color: #c9184a;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, background 0.25s ease, opacity 0.6s ease;
+      white-space: nowrap;
+    }
+
+    .bottom-tab:hover {
+      transform: translateX(-50%) translateY(-3px) scale(1.03);
+      background: #ffffff;
+    }
+
+    .bottom-tab:active {
+      transform: translateX(-50%) scale(0.97);
+    }
+
+    body.fireworks-mode .bottom-tab {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skies -->
+  <div class="sky-sunset"></div>
+  <div class="sky-night"><div class="stars"></div></div>
+
+  <!-- Flying Hearts Container -->
+  <div id="hearts-container"></div>
+
+  <!-- Fireworks Canvas -->
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- Hills Background -->
+  <div class="hills-wrapper">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <!-- Distant Hills -->
+      <path fill="#4a2c5a" fill-opacity="0.75" d="M0,160 C240,90 420,210 720,140 C1020,70 1220,180 1440,120 L1440,320 L0,320 Z"></path>
+      <!-- Midground Hills -->
+      <path fill="#2d1b3d" fill-opacity="0.9" d="M0,210 C300,130 560,250 880,170 C1140,105 1300,210 1440,180 L1440,320 L0,320 Z"></path>
+      <!-- Foreground Hills -->
+      <path fill="#140d1f" d="M0,245 C220,280 480,185 780,235 C1060,280 1260,200 1440,230 L1440,320 L0,320 Z"></path>
+    </svg>
+  </div>
+
+  <!-- Thank You Text (Shown after clicking tab) -->
+  <div class="thank-you-container">
+    <div class="thank-you-text">Thank You ❤️</div>
+  </div>
+
+  <!-- Bottom Tab Button -->
+  <button id="next-btn" class="bottom-tab" onclick="startFireworksShow()">
+    Click to view next →
+  </button>
+
+  <script>
+    const heartsContainer = document.getElementById('hearts-container');
+    const heartSymbols = ['❤️', '💖', '💗', '💓', '💕', '💘'];
+    let heartInterval;
+    let fireworksActive = false;
+
+    function spawnHeart(isInitialBurst = false) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+      const leftPos = Math.random() * 94 + 2; // 2% to 96%
+      const size = Math.random() * 22 + 18; // 18px to 40px
+      const duration = isInitialBurst
+        ? Math.random() * 2.5 + 3.5
+        : Math.random() * 3 + 4.5;
+      const sway = (Math.random() - 0.5) * 140 + 'px';
+      const rot = (Math.random() - 0.5) * 60 + 'deg';
+
+      heart.style.left = leftPos + 'vw';
+      heart.style.fontSize = size + 'px';
+      heart.style.setProperty('--duration', duration + 's');
+      heart.style.setProperty('--sway', sway);
+      heart.style.setProperty('--rot', rot);
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    // 1. Pop up many hearts immediately when the link opens
+    window.addEventListener('DOMContentLoaded', () => {
+      for (let i = 0; i < 40; i++) {
+        setTimeout(() => spawnHeart(true), i * 45);
+      }
+      // Keep hearts gently floating upward
+      heartInterval = setInterval(() => spawnHeart(false), 320);
+    });
+
+    // 2 & 3. Fireworks Setup and Trigger on "Click to view next"
+    const canvas = document.getElementById('fireworks-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let rockets = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const colors = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#f72585', '#ff9f1c', '#ffffff'];
+
+    function createExplosion(x, y) {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const count = 75;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = Math.random() * 5.5 + 1.5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: Math.random() > 0.25 ? color : '#ffffff',
+          size: Math.random() * 2.8 + 1.2
+        });
+      }
+    }
+
+    function launchRocket() {
+      rockets.push({
+        x: Math.random() * (canvas.width * 0.8) + canvas.width * 0.1,
+        y: canvas.height * 0.78,
+        vy: -(Math.random() * 4 + 7.5),
+        targetY: Math.random() * (canvas.height * 0.35) + canvas.height * 0.12,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+
+    function animateFireworks() {
+      if (!fireworksActive) return;
+      requestAnimationFrame(animateFireworks);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Update & draw rising rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.y += r.vy;
+        r.vy *= 0.985;
+
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = r.color;
+        ctx.fill();
+
+        if (r.y <= r.targetY || r.vy >= -1.2) {
+          createExplosion(r.x, r.y);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Update & draw explosion particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06; // gravity
+        p.vx *= 0.97; // air drag
+        p.vy *= 0.97;
+        p.alpha -= 0.015;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function startFireworksShow() {
+      if (fireworksActive) return;
+      fireworksActive = true;
+
+      // Switch to night sky and reveal "Thank You"
+      document.body.classList.add('fireworks-mode');
+      clearInterval(heartInterval);
+
+      // Immediate celebratory bursts
+      createExplosion(canvas.width * 0.3, canvas.height * 0.28);
+      setTimeout(() => createExplosion(canvas.width * 0.7, canvas.height * 0.24), 250);
+      setTimeout(() => createExplosion(canvas.width * 0.5, canvas.height * 0.2), 500);
+
+      animateFireworks();
+
+      // Continuous fireworks launches
+      setInterval(launchRocket, 650);
+    }
+  </script>
+</body>
+</html>
